@@ -52,7 +52,7 @@ export default function KartuStok() {
           <div className="kartu p-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 className="text-xl font-bold sm:text-2xl">{data.barang.nama}</h1>
+                <h1 className="text-xl font-semibold sm:text-[26px]">{data.barang.nama}</h1>
                 <p className="mt-1 text-sm text-inkl">
                   {data.barang.sku} · {data.barang.satuan}
                 </p>
@@ -62,7 +62,7 @@ export default function KartuStok() {
               </div>
               <div className="text-right">
                 <p className="text-xs uppercase tracking-wide text-inkl">Stok sekarang</p>
-                <p className="text-3xl font-bold leading-tight">
+                <p className="angka text-3xl font-medium leading-tight">
                   {angka(data.barang.stok)}{' '}
                   <span className="text-sm font-medium text-inkl">{data.barang.satuan}</span>
                 </p>
@@ -126,7 +126,7 @@ export default function KartuStok() {
           <div className="kartu overflow-hidden">
             {data.items.length === 0 ? (
               <EmptyState
-                ikon="🧾"
+                ikon="nota"
                 judul="Belum ada pergerakan"
                 pesan="Barang ini belum punya transaksi yang disetujui pada periode ini."
               />
@@ -165,7 +165,7 @@ export default function KartuStok() {
                             <td className="text-right font-semibold text-habis">
                               {b.keluar ? angka(b.keluar) : '-'}
                             </td>
-                            <td className="text-right font-bold">{angka(b.saldo)}</td>
+                            <td className="angka text-right font-medium">{angka(b.saldo)}</td>
                             <td className="max-w-xs truncate text-xs text-inkl">{b.keterangan}</td>
                           </tr>
                         );

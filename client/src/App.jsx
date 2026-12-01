@@ -19,16 +19,17 @@ import Users from './pages/Users.jsx';
 import Profil from './pages/Profil.jsx';
 import KartuStok from './pages/KartuStok.jsx';
 import TidakDitemukan from './pages/TidakDitemukan.jsx';
+import Ikon from './components/Ikon.jsx';
 
 /** Tampilan kalau role tidak punya izin untuk halaman ini. */
 function TidakPunyaAkses() {
   return (
     <div className="grid min-h-[60vh] place-items-center">
       <div className="kartu max-w-md p-8 text-center">
-        <span className="text-5xl" aria-hidden>
-          🔒
+        <span className="mx-auto grid h-11 w-11 place-items-center rounded-lg bg-slate-100 text-slate-500 ring-1 ring-garis">
+          <Ikon nama="kunci" className="h-5 w-5" />
         </span>
-        <h2 className="mt-3 text-lg font-bold">Halaman ini bukan untuk role kamu</h2>
+        <h2 className="mt-4 text-lg font-semibold">Halaman ini bukan untuk role kamu</h2>
         <p className="mt-2 text-sm text-inkl">
           Hak akses diatur oleh Admin Sistem. Kalau kamu merasa harusnya bisa, hubungi Admin Sistem.
         </p>

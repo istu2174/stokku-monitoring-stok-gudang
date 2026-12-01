@@ -5,6 +5,7 @@ import { useToast } from '../components/Toast.jsx';
 import { angka, inputTanggal, rupiah } from '../lib/format.js';
 import { EmptyState, JudulHalaman } from '../components/Ui.jsx';
 import PemilihBarang from '../components/PemilihBarang.jsx';
+import Ikon from '../components/Ikon.jsx';
 
 /** Form pencatatan barang masuk (langsung menambah stok). */
 export default function BarangMasuk() {
@@ -175,7 +176,7 @@ export default function BarangMasuk() {
         <div className="kartu overflow-hidden">
           {items.length === 0 ? (
             <EmptyState
-              ikon="📥"
+              ikon="masuk"
               judul="Belum ada barang"
               pesan="Cari barang di atas untuk mulai mencatat penerimaan."
             />
@@ -251,7 +252,7 @@ export default function BarangMasuk() {
                             className="rounded-lg px-2 py-1 text-habis hover:bg-habiss"
                             aria-label="Hapus baris"
                           >
-                            ✕
+                            <Ikon nama="tutup" />
                           </button>
                         </td>
                       </tr>
@@ -277,7 +278,7 @@ export default function BarangMasuk() {
                         className="rounded-lg px-2 py-1 text-habis"
                         aria-label="Hapus baris"
                       >
-                        ✕
+                        <Ikon nama="tutup" />
                       </button>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -333,7 +334,7 @@ export default function BarangMasuk() {
         <div className="kartu sticky bottom-20 z-10 flex flex-wrap items-center justify-between gap-3 p-4 lg:bottom-4">
           <div>
             <p className="text-xs text-inkl">Total nilai penerimaan</p>
-            <p className="text-lg font-bold">{rupiah(total)}</p>
+            <p className="angka text-lg font-semibold">{rupiah(total)}</p>
           </div>
           <div className="flex gap-2">
             <button

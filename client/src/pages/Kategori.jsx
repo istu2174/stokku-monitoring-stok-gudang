@@ -118,7 +118,7 @@ export default function Kategori() {
         </div>
       ) : items.length === 0 ? (
         <div className="kartu">
-          <EmptyState ikon="🏷️" judul="Belum ada kategori" pesan="Tambahkan kategori untuk mulai mengelompokkan barang." />
+          <EmptyState ikon="kategori" judul="Belum ada kategori" pesan="Tambahkan kategori untuk mulai mengelompokkan barang." />
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import Ikon from './Ikon.jsx';
 
 /** Modal dasar: overlay gelap, panel putih, tombol aksi di footer. */
 export default function Modal({ buka, onTutup, judul, subjudul, children, footer, lebar = 'max-w-2xl' }) {
@@ -42,7 +43,7 @@ export default function Modal({ buka, onTutup, judul, subjudul, children, footer
             className="rounded-lg p-1.5 text-inkl transition hover:bg-slate-100 hover:text-ink"
             aria-label="Tutup"
           >
-            ✕
+            <Ikon nama="tutup" />
           </button>
         </div>
 

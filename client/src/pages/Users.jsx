@@ -130,7 +130,7 @@ export default function Users() {
         {memuat ? (
           <KerangkaBaris jumlah={6} />
         ) : items.length === 0 ? (
-          <EmptyState ikon="👥" judul="User tidak ditemukan" pesan="Coba ubah kata kunci atau filter role." />
+          <EmptyState ikon="users" judul="User tidak ditemukan" pesan="Coba ubah kata kunci atau filter role." />
         ) : (
           <>
             <div className="hidden overflow-x-auto md:block">

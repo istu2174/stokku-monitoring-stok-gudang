@@ -192,7 +192,7 @@ export default function Laporan() {
         {memuat ? (
           <KerangkaBaris jumlah={6} />
         ) : !data || data.items.length === 0 ? (
-          <EmptyState ikon="🗂️" judul="Tidak ada data" pesan="Belum ada data untuk filter ini." />
+          <EmptyState ikon="folder" judul="Tidak ada data" pesan="Belum ada data untuk filter ini." />
         ) : (
           <>
             <div className="overflow-x-auto">

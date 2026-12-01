@@ -10,6 +10,7 @@ import {
   Pagination,
 } from '../components/Ui.jsx';
 import Modal from '../components/Modal.jsx';
+import Ikon from '../components/Ikon.jsx';
 
 /** Riwayat semua transaksi, bisa difilter per tipe/status/tanggal. */
 export default function Riwayat() {
@@ -87,7 +88,7 @@ export default function Riwayat() {
         {memuat ? (
           <KerangkaBaris jumlah={6} />
         ) : data.items.length === 0 ? (
-          <EmptyState ikon="🕘" judul="Belum ada transaksi" pesan="Coba ubah filter atau catat transaksi baru." />
+          <EmptyState ikon="riwayat" judul="Belum ada transaksi" pesan="Coba ubah filter atau catat transaksi baru." />
         ) : (
           <>
             <div className="hidden overflow-x-auto md:block">
@@ -111,8 +112,8 @@ export default function Riwayat() {
                         <td className="whitespace-nowrap">{tanggal(t.tanggal)}</td>
                         <td className="whitespace-nowrap text-xs">{t.noDokumen || '-'}</td>
                         <td>
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${meta.kelas}`}>
-                            {meta.ikon} {meta.singkat}
+                          <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${meta.kelas}`}>
+                            <Ikon nama={meta.ikon} className="h-3.5 w-3.5" /> {meta.singkat}
                           </span>
                         </td>
                         <td className="max-w-xs truncate text-sm">
@@ -142,7 +143,7 @@ export default function Riwayat() {
                   <li key={t.id} className="p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-start gap-2">
-                        <span className={`grid h-9 w-9 place-items-center rounded-lg ${meta.kelas}`}>{meta.ikon}</span>
+                        <span className={`grid h-9 w-9 place-items-center rounded-lg ${meta.kelas}`}><Ikon nama={meta.ikon} /></span>
                         <div>
                           <p className="text-sm font-medium">{t.noDokumen || meta.label}</p>
                           <p className="text-xs text-inkl">{tanggal(t.tanggal)}</p>

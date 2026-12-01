@@ -5,6 +5,7 @@ import { useToast } from '../components/Toast.jsx';
 import { angka, tanggal, TIPE_TRANSAKSI } from '../lib/format.js';
 import { BadgeTransaksi, EmptyState, JudulHalaman, KerangkaBaris } from '../components/Ui.jsx';
 import Modal from '../components/Modal.jsx';
+import Ikon from '../components/Ikon.jsx';
 import Konfirmasi from '../components/Konfirmasi.jsx';
 
 /** Antrean persetujuan barang keluar & stock opname. */
@@ -86,7 +87,7 @@ export default function Persetujuan() {
         </div>
       ) : items.length === 0 ? (
         <div className="kartu">
-          <EmptyState ikon="🎉" judul="Tidak ada yang menunggu" pesan="Semua pengajuan sudah diproses." />
+          <EmptyState ikon="sukses" judul="Tidak ada yang menunggu" pesan="Semua pengajuan sudah diproses." />
         </div>
       ) : (
         <div className="space-y-3">
@@ -97,8 +98,8 @@ export default function Persetujuan() {
               <div key={t.id} className="kartu overflow-hidden">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 p-4">
                   <div className="flex items-start gap-3">
-                    <span className={`grid h-10 w-10 place-items-center rounded-xl text-lg ${meta.kelas}`}>
-                      {meta.ikon}
+                    <span className={`grid h-10 w-10 place-items-center rounded-lg ${meta.kelas}`}>
+                      <Ikon nama={meta.ikon} />
                     </span>
                     <div>
                       <p className="font-semibold">

@@ -6,6 +6,7 @@ import { angka, inputTanggal } from '../lib/format.js';
 import { BadgeStok, EmptyState, JudulHalaman } from '../components/Ui.jsx';
 import PemilihBarang from '../components/PemilihBarang.jsx';
 import Konfirmasi from '../components/Konfirmasi.jsx';
+import Ikon from '../components/Ikon.jsx';
 
 /** Pengajuan barang keluar; stok dipotong setelah disetujui Kepala/Manajer. */
 export default function BarangKeluar() {
@@ -146,7 +147,7 @@ export default function BarangKeluar() {
         <div className="kartu overflow-hidden">
           {items.length === 0 ? (
             <EmptyState
-              ikon="📤"
+              ikon="keluar"
               judul="Belum ada barang"
               pesan="Cari barang yang mau diambil, lalu isi qty-nya."
             />
@@ -188,7 +189,7 @@ export default function BarangKeluar() {
                         className="rounded-lg px-2 py-1 text-habis hover:bg-habiss"
                         aria-label="Hapus baris"
                       >
-                        ✕
+                        <Ikon nama="tutup" />
                       </button>
                     </div>
                   </li>

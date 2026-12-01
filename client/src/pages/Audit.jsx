@@ -90,7 +90,7 @@ export default function Audit() {
         {memuat ? (
           <KerangkaBaris jumlah={8} />
         ) : data.items.length === 0 ? (
-          <EmptyState ikon="🔐" judul="Belum ada catatan" pesan="Audit log terisi otomatis saat ada aksi." />
+          <EmptyState ikon="audit" judul="Belum ada catatan" pesan="Audit log terisi otomatis saat ada aksi." />
         ) : (
           <>
             <div className="hidden overflow-x-auto md:block">

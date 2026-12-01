@@ -6,6 +6,7 @@ import { angka, inputTanggal } from '../lib/format.js';
 import { EmptyState, JudulHalaman } from '../components/Ui.jsx';
 import PemilihBarang from '../components/PemilihBarang.jsx';
 import Konfirmasi from '../components/Konfirmasi.jsx';
+import Ikon from '../components/Ikon.jsx';
 
 /** Stock opname: masukkan hasil hitung fisik, selisih menunggu approval. */
 export default function Opname() {
@@ -127,7 +128,7 @@ export default function Opname() {
         <div className="kartu overflow-hidden">
           {items.length === 0 ? (
             <EmptyState
-              ikon="⚖️"
+              ikon="opname"
               judul="Belum ada barang"
               pesan="Pilih barang, lalu masukkan jumlah hasil hitung fisiknya."
             />
@@ -162,7 +163,7 @@ export default function Opname() {
                       <div className="w-20 text-right">
                         <p className="mb-1 text-[11px] font-medium text-inkl">Selisih</p>
                         <p
-                          className={`text-sm font-bold ${
+                          className={`angka text-sm font-medium ${
                             selisih === null || selisih === 0
                               ? 'text-inkl'
                               : selisih > 0
@@ -179,7 +180,7 @@ export default function Opname() {
                         className="mt-4 rounded-lg px-2 py-1 text-habis hover:bg-habiss"
                         aria-label="Hapus baris"
                       >
-                        ✕
+                        <Ikon nama="tutup" />
                       </button>
                     </div>
                   </li>

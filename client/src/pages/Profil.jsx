@@ -47,13 +47,15 @@ export default function Profil() {
 
       <div className="kartu p-5">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-lauts text-2xl">👤</span>
+          <span className="grid h-14 w-14 place-items-center rounded-full bg-slate-200 text-lg font-semibold text-slate-700">
+            {(user?.nama || '?').split(' ').filter(Boolean).slice(0, 2).map((k) => k[0].toUpperCase()).join('')}
+          </span>
           <div className="min-w-0">
-            <p className="text-lg font-bold">{user?.nama}</p>
+            <p className="text-lg font-semibold">{user?.nama}</p>
             <p className="text-sm text-inkl">
               {user?.username} · {user?.email}
             </p>
-            <span className="mt-1 inline-flex rounded-full bg-laut px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="mt-1 inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-garis">
               {user?.labelRole}
             </span>
           </div>

@@ -60,9 +60,9 @@ export const STATUS_STOK = {
 };
 
 export const TIPE_TRANSAKSI = {
-  MASUK: { label: 'Barang Masuk', singkat: 'Masuk', ikon: '📥', kelas: 'bg-amans text-aman' },
-  KELUAR: { label: 'Barang Keluar', singkat: 'Keluar', ikon: '📤', kelas: 'bg-birus text-biru' },
-  PENYESUAIAN: { label: 'Stock Opname', singkat: 'Opname', ikon: '⚖️', kelas: 'bg-menipiss text-menipis' },
+  MASUK: { label: 'Barang Masuk', singkat: 'Masuk', ikon: 'masuk', kelas: 'bg-amans text-aman' },
+  KELUAR: { label: 'Barang Keluar', singkat: 'Keluar', ikon: 'keluar', kelas: 'bg-birus text-biru' },
+  PENYESUAIAN: { label: 'Stock Opname', singkat: 'Opname', ikon: 'opname', kelas: 'bg-menipiss text-menipis' },
 };
 
 export const STATUS_TRANSAKSI = {
@@ -73,7 +73,7 @@ export const STATUS_TRANSAKSI = {
 
 /** Warna chip kategori: latar transparan dari warna hex kategori. */
 export function gayaKategori(warna) {
-  const hex = /^#[0-9a-fA-F]{6}$/.test(warna || '') ? warna : '#0F766E';
+  const hex = /^#[0-9a-fA-F]{6}$/.test(warna || '') ? warna : '#2F55D4';
   return {
     backgroundColor: `${hex}1A`,
     color: hex,

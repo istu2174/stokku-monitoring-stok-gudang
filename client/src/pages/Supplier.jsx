@@ -103,7 +103,7 @@ export default function Supplier() {
           <KerangkaBaris jumlah={5} />
         ) : items.length === 0 ? (
           <EmptyState
-            ikon="🚚"
+            ikon="supplier"
             judul="Belum ada supplier"
             pesan="Tambahkan supplier supaya barang masuk bisa dicatat asal pemasoknya."
           />

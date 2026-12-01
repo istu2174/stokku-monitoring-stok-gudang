@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useState } from 'react';
+import Ikon from './Ikon.jsx';
 
 const ToastContext = createContext(null);
 
@@ -28,11 +29,12 @@ export function ToastProvider({ children }) {
   };
 
   const warna = {
-    sukses: 'bg-white text-ink ring-amans',
-    gagal: 'bg-white text-ink ring-habiss',
-    info: 'bg-white text-ink ring-birus',
+    sukses: 'bg-white text-ink',
+    gagal: 'bg-white text-ink',
+    info: 'bg-white text-ink',
   };
-  const ikon = { sukses: '✅', gagal: '⚠️', info: 'ℹ️' };
+  const ikon = { sukses: 'sukses', gagal: 'peringatan', info: 'info' };
+  const warnaIkon = { sukses: 'text-aman', gagal: 'text-habis', info: 'text-laut' };
 
   return (
     <ToastContext.Provider value={toast}>
@@ -41,9 +43,9 @@ export function ToastProvider({ children }) {
         {daftar.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex w-full max-w-sm items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium shadow-naik ring-1 ${warna[t.jenis]} animate-muncul`}
+            className={`pointer-events-auto flex w-full max-w-sm items-start gap-2 rounded-xl px-3.5 py-3 text-sm font-medium shadow-naik ${warna[t.jenis]} animate-muncul`}
           >
-            <span aria-hidden>{ikon[t.jenis]}</span>
+            <Ikon nama={ikon[t.jenis]} className={`mt-px h-4 w-4 ${warnaIkon[t.jenis]}`} />
             <span className="flex-1">{t.pesan}</span>
             <button
               type="button"
@@ -51,7 +53,7 @@ export function ToastProvider({ children }) {
               className="text-inkl transition hover:text-ink"
               aria-label="Tutup notifikasi"
             >
-              ✕
+              <Ikon nama="tutup" />
             </button>
           </div>
         ))}

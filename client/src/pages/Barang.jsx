@@ -175,7 +175,7 @@ export default function Barang() {
           <KerangkaBaris jumlah={6} />
         ) : data.items.length === 0 ? (
           <EmptyState
-            ikon="📦"
+            ikon="barang"
             judul="Barang belum ada"
             pesan={
               q || kategoriId || status

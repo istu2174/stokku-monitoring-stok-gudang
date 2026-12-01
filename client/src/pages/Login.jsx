@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import Ikon from '../components/Ikon.jsx';
 
 /** Akun demo dari seed — memudahkan uji coba tiap role. */
 const AKUN_DEMO = [
@@ -50,49 +51,61 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen flex-col bg-krem lg:flex-row">
-      {/* Panel brand */}
-      <div className="relative flex flex-col justify-between overflow-hidden bg-laut px-6 py-8 text-white lg:w-[45%] lg:px-12 lg:py-14">
-        <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/15 text-xl">📦</span>
-          <div>
-            <p className="text-lg font-bold leading-tight">StokKu</p>
-            <p className="text-xs text-white/70">Monitoring Stok Gudang</p>
-          </div>
+      {/* Panel brand: gelap, dengan cuplikan produk */}
+      <div className="relative flex flex-col justify-between overflow-hidden bg-ink px-6 py-8 text-white lg:m-2 lg:w-[46%] lg:rounded-2xl lg:px-12 lg:py-12">
+        <div className="flex items-center gap-2.5">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-white text-ink">
+            <svg viewBox="0 0 24 24" className="h-[58%] w-[58%]" fill="none" aria-hidden="true">
+              <rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor" />
+              <rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.55" />
+              <rect x="8" y="3" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.85" />
+            </svg>
+          </span>
+          <p className="text-[15px] font-semibold">StokKu</p>
         </div>
 
         <div className="mt-8 lg:mt-0">
-          <h1 className="max-w-md text-2xl font-bold leading-snug lg:text-4xl">
+          <h1 className="max-w-md text-[28px] font-semibold leading-[1.15] tracking-tight lg:text-[44px]">
             Stok gudang rapi, keputusan cepat.
           </h1>
-          <p className="mt-3 max-w-md text-sm text-white/80 lg:text-base">
-            Catat barang masuk dan keluar, pantau stok menipis dan barang kedaluwarsa, semuanya
-            dengan persetujuan sesuai jabatan.
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60 lg:text-[15px]">
+            Catat barang masuk dan keluar, pantau stok menipis dan barang kedaluwarsa, dengan
+            persetujuan sesuai jabatan.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 text-sm text-white/85">
+          {/* Cuplikan: daftar stok seperti di aplikasi */}
+          <div className="mt-8 hidden max-w-md overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10 sm:block">
             {[
-              'Stok per batch dengan FEFO otomatis',
-              'Approval barang keluar & stock opname',
-              'Peringatan stok menipis dan expired',
-              'Laporan siap ekspor Excel & CSV',
-            ].map((teks) => (
-              <li key={teks} className="flex items-start gap-2">
-                <span aria-hidden>✓</span>
-                {teks}
-              </li>
+              { nama: 'Beras Premium 5 kg', stok: '12 sak', status: 'Menipis', warna: 'bg-amber-400' },
+              { nama: 'Minyak Goreng 2 L', stok: '0 pcs', status: 'Habis', warna: 'bg-red-400' },
+              { nama: 'Gula Pasir 1 kg', stok: '248 pcs', status: 'Aman', warna: 'bg-emerald-400' },
+            ].map((b) => (
+              <div
+                key={b.nama}
+                className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3 text-sm last:border-0"
+              >
+                <span className="truncate text-white/85">{b.nama}</span>
+                <span className="flex shrink-0 items-center gap-3">
+                  <span className="font-mono text-xs tabular-nums text-white/50">{b.stok}</span>
+                  <span className="flex w-[72px] items-center gap-1.5 text-xs text-white/70">
+                    <span className={`h-1.5 w-1.5 rounded-full ${b.warna}`} />
+                    {b.status}
+                  </span>
+                </span>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
 
-        <p className="mt-8 hidden text-xs text-white/60 lg:block">
-          Enam jabatan, satu gudang: Admin Sistem, Manajer, Kepala, Admin Inventori, Staf, Auditor.
+        <p className="mt-8 hidden text-xs text-white/40 lg:block">
+          FEFO per batch · Approval keluar & opname · Ekspor Excel & CSV
         </p>
       </div>
 
       {/* Form login */}
       <div className="flex flex-1 items-center justify-center px-4 py-8 sm:px-8">
         <div className="w-full max-w-sm">
-          <h2 className="text-2xl font-bold">Masuk ke akun kamu</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">Masuk ke akun kamu</h2>
           <p className="mt-1 text-sm text-inkl">Pakai username atau email yang diberikan Admin Sistem.</p>
 
           <form onSubmit={kirim} className="mt-6 space-y-4">
@@ -128,7 +141,7 @@ export default function Login() {
             </div>
 
             {galat && (
-              <p className="rounded-xl bg-habiss px-3 py-2 text-sm font-medium text-habis">{galat}</p>
+              <p className="rounded-lg bg-habiss px-3 py-2 text-sm font-medium text-habis ring-1 ring-habis/15">{galat}</p>
             )}
 
             <button type="submit" className="btn-utama w-full py-3" disabled={sedangKirim}>
@@ -136,14 +149,15 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 rounded-xl border border-slate-200 bg-white">
+          <div className="mt-6 rounded-xl bg-white ring-1 ring-garis">
             <button
               type="button"
               onClick={() => setBukaDemo((v) => !v)}
-              className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-ink"
+              aria-expanded={bukaDemo}
+              className="flex min-h-[44px] w-full items-center justify-between px-4 py-3 text-sm font-medium text-ink"
             >
               Akun demo (dari seed)
-              <span aria-hidden>{bukaDemo ? '▲' : '▼'}</span>
+              <Ikon nama="bawah" className={`h-4 w-4 text-inkl transition ${bukaDemo ? 'rotate-180' : ''}`} />
             </button>
             {bukaDemo && (
               <p className="border-t border-slate-100 px-4 py-2.5 text-xs text-inkl">
@@ -164,7 +178,7 @@ export default function Login() {
                         <span className="font-medium">{akun.username}</span>
                         <span className="text-inkl"> / {akun.password}</span>
                       </span>
-                      <span className="text-xs text-laut">{akun.role}</span>
+                      <span className="text-xs text-inkl">{akun.role}</span>
                     </button>
                   </li>
                 ))}
